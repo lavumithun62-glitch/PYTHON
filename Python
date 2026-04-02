@@ -1,0 +1,411 @@
+Task 1: Use super() properly
+Modify constructors so child classes reuse parent initialization.
+👉 Requirement:
+User should have name and id
+Student adds dept and fees
+Faculty adds salary
+TempFaculty adds duration
+
+
+
+
+
+class User:
+    def __init__(self, name, id):
+        self.name = name
+        self.id = id
+
+
+class Student(User):
+    def __init__(self, name, id, dept, fees):
+        super().__init__(name, id)
+        self.dept = dept
+        self.fees = fees
+
+
+class Faculty(User):
+    def __init__(self, name, id, salary):
+        super().__init__(name, id)
+        self.salary = salary
+
+
+class TempFaculty(Faculty):
+    def __init__(self, name, id, salary, duration):
+        super().__init__(name, id, salary)
+        self.duration = duration
+
+
+
+
+
+Task 2: Apply Abstraction
+Create an abstract base class.
+👉 Requirement:
+Create AbstractUser using ABC
+Add abstract method get_details()
+All child classes must implement it
+
+👉 Example expectation:
+from abc import ABC, abstractmethod
+
+class AbstractUser(ABC):
+    @abstractmethod
+    def get_details(self):
+        pass
+
+
+
+
+ Child Class 1
+class Student(AbstractUser):
+    
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+
+    def get_details(self):
+        return f"Student Name: {self.name}, Grade: {self.grade}"
+
+
+# Child Class 2
+class Teacher(AbstractUser):
+    
+    def __init__(self, name, subject):
+        self.name = name
+        self.subject = subject
+
+    def get_details(self):
+        return f"Teacher Name: {self.name}, Subject: {self.subject}"
+
+
+# Example Usage
+student = Student("Arun", "A")
+teacher = Teacher("Meena", "Math")
+
+print(student.get_details())
+print(teacher.get_details())
+
+
+
+
+
+
+
+Task 3: Sorting using key
+Create a list of students and sort them.
+👉 Requirement:
+Sort students by fees
+Sort faculty by salary
+👉 Example:
+students.sort(key=lambda x: x.fees)
+
+
+Students sorted by fees
+
+
+class Student:
+    def __init__(self, name, fees):
+        self.name = name
+        self.fees = fees
+
+    def __repr__(self):
+        return f"{self.name} - {self.fees}"
+
+students = [
+    Student("Arun", 50000),
+    Student("Bala", 30000),
+    Student("Chitra", 40000)
+]
+
+# Sort by fees
+students.sort(key=lambda x: x.fees)
+
+print("Students sorted by fees:")
+print(students)
+
+
+
+Sort faculty by salary
+
+
+
+class Faculty:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+  def __repr__(self):
+        return f"{self.name} - {self.salary}"
+
+faculty = [
+    Faculty("Dr. Kumar", 80000),
+    Faculty("Dr. Meena", 60000),
+    Faculty("Dr. Ravi", 70000)
+]
+
+# Sort by salary
+faculty.sort(key=lambda x: x.salary)
+
+print("\nFaculty sorted by salary:")
+print(faculty)
+
+
+
+
+Task 4: Use map()
+Transform data.
+👉 Requirement:
+Extract only student names using map
+👉 Example:
+names = list(map(lambda s: s.name, students))
+
+
+
+
+class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+students = [
+    Student("Alice", 85),
+    Student("Bob", 90),
+    Student("Charlie", 78)
+]
+
+
+names = list(map(lambda s: s.name, students))
+print(names)
+
+
+
+
+
+
+ Task 5: Use filter()
+Filter data.
+👉 Requirement:
+Get students with fees > 50000
+Get faculty with salary > 30000
+👉 Example:
+high_fee_students = list(filter(lambda s: int(s.fees) > 50000, students))
+
+
+
+
+# Filter students with fees > 50000
+high_fee_students = list(filter(lambda s: int(s.fees) > 50000, students))
+
+# Filter faculty with salary > 30000
+high_salary_faculty = list(filter(lambda f: int(f.salary) > 30000, faculty))
+
+# (Optional) Display results
+print("Students with fees > 50000:")
+for s in high_fee_students:
+    print(s)
+
+print("\nFaculty with salary > 30000:")
+for f in high_salary_faculty:
+    print(f)
+
+
+
+
+
+
+
+Task 6: Use reduce()
+Aggregate data.
+👉 Requirement:
+Calculate total salary of all faculty
+Calculate total fees collected
+
+
+
+Import reduce
+
+from functools import reduce
+
+
+Calculate Total Salary of All Faculty
+
+total_salary = reduce(lambda acc, f: acc + int(f.salary), faculty_list, 0)
+print("Total Salary of Faculty:", total_salary)
+
+
+
+Calculate Total Fees Collected from Students
+
+
+total_fees = reduce(lambda acc, s: acc + int(s.fees), students, 0)
+print("Total Fees Collected:", total_fees)
+
+
+
+
+
+Task 7: Higher Order Function
+Create a function that accepts another function.
+👉 Requirement:
+Create function process_users(users, func)
+Apply any operation (map/filter)
+👉 Example:
+def process_users(users, func):
+    return list(map(func, users))
+
+
+
+
+Transform user names
+
+
+users = ["alice", "bob", "charlie"]
+
+def capitalize_name(name):
+    return name.capitalize()
+
+result = process_users(users, capitalize_name)
+print(result)
+
+
+Get name lengths
+
+
+users = ["alice", "bob", "charlie"]
+
+result = process_users(users, lambda name: len(name))
+print(result)
+
+
+Final Challenge (Important 🔥)
+👉 Build a mini system:
+Store multiple students & faculty in lists
+Print:
+All details (get_details())
+Sorted data
+Filtered data
+Total fees & salary
+Use at least 3 functional programming concepts together
+
+
+
+Step 1: Define Classes
+from functools import reduce
+
+# Base class
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def get_details(self):
+        return f"Name: {self.name}, Age: {self.age}"
+
+# Student class
+class Student(Person):
+    def __init__(self, name, age, student_id, fees):
+        super().__init__(name, age)
+        self.student_id = student_id
+        self.fees = fees
+
+    def get_details(self):
+        return f"Student | {super().get_details()}, ID: {self.student_id}, Fees: {self.fees}"
+
+# Faculty class
+class Faculty(Person):
+    def __init__(self, name, age, emp_id, salary):
+        super().__init__(name, age)
+        self.emp_id = emp_id
+        self.salary = salary
+
+    def get_details(self):
+        return f"Faculty | {super().get_details()}, EmpID: {self.emp_id}, Salary: {self.salary}"
+Step 2: Create Lists of Students and Faculty
+students = [
+    Student("Alice", 20, 101, 5000),
+    Student("Bob", 22, 102, 6000),
+    Student("Charlie", 21, 103, 5500)
+]
+
+faculty = [
+    Faculty("Dr. Smith", 45, 201, 80000),
+    Faculty("Dr. John", 50, 202, 90000),
+    Faculty("Dr. Jane", 38, 203, 75000)
+]
+Step 3: Functional Programming Concepts
+
+We’ll use:
+
+map → Transform objects to their details.
+filter → Filter based on a condition.
+reduce → Compute totals.
+
+Step 4: Print All Details
+print("All Students Details:")
+list(map(lambda s: print(s.get_details()), students))
+
+print("\nAll Faculty Details:")
+list(map(lambda f: print(f.get_details()), faculty))
+
+Step 5: Sorted Data
+# Sort students by fees
+sorted_students = sorted(students, key=lambda s: s.fees)
+print("\nStudents Sorted by Fees:")
+list(map(lambda s: print(s.get_details()), sorted_students))
+
+# Sort faculty by salary
+sorted_faculty = sorted(faculty, key=lambda f: f.salary, reverse=True)
+print("\nFaculty Sorted by Salary:")
+list(map(lambda f: print(f.get_details()), sorted_faculty))
+
+
+Step 6: Filtered Data
+# Students with fees > 5500
+high_fee_students = list(filter(lambda s: s.fees > 5500, students))
+print("\nStudents with Fees > 5500:")
+list(map(lambda s: print(s.get_details()), high_fee_students))
+
+# Faculty with salary > 80000
+high_salary_faculty = list(filter(lambda f: f.salary > 80000, faculty))
+print("\nFaculty with Salary > 80000:")
+list(map(lambda f: print(f.get_details()), high_salary_faculty))
+
+
+Step 7: Total Fees & Salary
+total_fees = reduce(lambda acc, s: acc + s.fees, students, 0)
+total_salary = reduce(lambda acc, f: acc + f.salary, faculty, 0)
+
+print(f"\nTotal Fees Collected from Students: {total_fees}")
+print(f"Total Salary for Faculty: {total_salary}")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
